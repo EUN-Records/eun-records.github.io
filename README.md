@@ -82,7 +82,7 @@ Then open <http://localhost:8000>.
 
 ## Contact
 
-Demos, bookings and collaborations: reach us through [eunrecords.com](https://eunrecords.com).
+Demos: [demo@eunrecords.com](mailto:demo@eunrecords.com). Bookings and collaborations: reach us through [eunrecords.com](https://eunrecords.com).
 
 ---
 

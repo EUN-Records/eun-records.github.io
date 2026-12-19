@@ -4,70 +4,188 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>EUN Records — Wir sind Electronic Underground</title>
-<meta name="description" content="EUN Records is an independent techno label from Berlin, releasing since 2010. New artists from all over the world, human-led and technology-driven. Wir sind Electronic Underground.">
+<meta name="description" content="EUN Records is an independent techno label from Berlin, releasing since 2010. Releases, artists, the E and E-Session nights, the EUNR Podcast and demo submissions.">
 <meta property="og:title" content="EUN Records — Wir sind Electronic Underground">
-<meta property="og:description" content="Independent Berlin techno since 2010. New artists from all over the world, human-led and technology-driven.">
+<meta property="og:description" content="Independent Berlin techno since 2010. A fresh sound from Berlin to the world.">
 <meta property="og:image" content="https://eun-records.github.io/assets/logo.png">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <style>
-  :root { color-scheme: dark; }
+  :root { color-scheme: dark; --dim: #9a9a9a; --line: #222; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
   body { margin: 0; background: #000; color: #e8e8e8; font: 17px/1.65 ui-sans-serif, system-ui, -apple-system, sans-serif; }
-  main { max-width: 42rem; margin: 0 auto; padding: 4rem 1.5rem 3rem; }
-  .logo { display: block; width: min(320px, 75vw); height: auto; margin: 0 0 1.5rem -1rem; }
+  nav { position: sticky; top: 0; z-index: 1; background: rgba(0,0,0,.9); border-bottom: 1px solid var(--line); }
+  nav ul { list-style: none; margin: 0 auto; padding: .75rem 1.5rem; max-width: 46rem; display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; }
+  nav a { font-size: .75rem; text-transform: uppercase; letter-spacing: .15em; text-decoration: none; color: var(--dim); }
+  nav a:hover { color: #fff; }
+  main { max-width: 46rem; margin: 0 auto; padding: 3.5rem 1.5rem 3rem; }
+  section { scroll-margin-top: 4rem; }
+  .logo { display: block; width: min(300px, 70vw); height: auto; margin: 0 0 1.5rem; }
   h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
-  .tag { text-transform: uppercase; letter-spacing: .2em; font-size: .8rem; color: #9a9a9a; margin: 0 0 3rem; }
+  .tag { text-transform: uppercase; letter-spacing: .2em; font-size: .8rem; color: var(--dim); margin: 0 0 3rem; }
   .lead { font-size: 1.25rem; line-height: 1.5; color: #fff; }
-  h2 { font-size: .8rem; text-transform: uppercase; letter-spacing: .2em; color: #9a9a9a; margin: 3.5rem 0 .75rem; padding-top: 1.5rem; border-top: 1px solid #222; }
-  h3 { font-size: 1rem; color: #fff; margin: 1.5rem 0 .25rem; }
+  h2 { font-size: .8rem; text-transform: uppercase; letter-spacing: .2em; color: var(--dim); margin: 4rem 0 1rem; padding-top: 1.5rem; border-top: 1px solid var(--line); }
+  h3 { font-size: 1rem; color: #fff; margin: 1.75rem 0 .25rem; }
   ul { padding-left: 1.1rem; }
-  li { margin: .4rem 0; }
+  li { margin: .35rem 0; }
   strong { color: #fff; }
   a { color: #fff; text-underline-offset: 3px; }
   a:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
-  footer { margin-top: 4rem; padding-top: 1.5rem; border-top: 1px solid #222; font-size: .8rem; color: #9a9a9a; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); gap: 1rem; margin: 1rem 0; }
+  .card { border: 1px solid var(--line); padding: 1rem 1.1rem; }
+  .card h3 { margin-top: 0; }
+  .card p { margin: .25rem 0 0; font-size: .95rem; }
+  .names { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem; }
+  .names li { margin: 0; border: 1px solid var(--line); padding: .2rem .7rem; font-size: .9rem; }
+  table { width: 100%; border-collapse: collapse; font-size: .95rem; }
+  th, td { text-align: left; padding: .6rem .5rem .6rem 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-weight: 600; color: var(--dim); font-size: .75rem; text-transform: uppercase; letter-spacing: .1em; }
+  .table-wrap { overflow-x: auto; }
+  .muted { color: var(--dim); font-size: .9rem; }
+  footer { margin-top: 4rem; padding-top: 1.5rem; border-top: 1px solid var(--line); font-size: .8rem; color: var(--dim); }
 </style>
 </head>
 <body>
+<nav aria-label="Sections">
+  <ul>
+    <li><a href="#about">About</a></li>
+    <li><a href="#releases">Releases</a></li>
+    <li><a href="#artists">Artists</a></li>
+    <li><a href="#events">Events</a></li>
+    <li><a href="#podcast">Podcast</a></li>
+    <li><a href="#demos">Demos</a></li>
+    <li><a href="#klubhub">KlubHub</a></li>
+    <li><a href="#listen">Listen</a></li>
+  </ul>
+</nav>
 <main>
-  <img class="logo" src="assets/logo.png" width="2551" height="2551" alt="EUN Records logo">
+  <img class="logo" src="assets/logo.svg" width="2267" height="2056" alt="EUN Records logo">
   <h1>EUN Records</h1>
   <p class="tag">Wir sind Electronic Underground · Berlin · Since 2010</p>
 
-  <p class="lead">EUN Records is an independent techno label from Berlin. Since 2010 we have released underground techno by new artists from all over the world, for a dancefloor that has no borders.</p>
+  <section id="about">
+    <p class="lead">EUN Records is an independent techno label from Berlin. Since 2010 we have been delivering a fresh sound from Berlin to the world, working with young artists from different countries and musical backgrounds.</p>
+    <p>The label is a hub for new electronic music. Over more than forty releases it has brought together producers from Berlin, Italy, Ireland and beyond, alongside parties, open airs and a podcast that keep the label rooted on the dancefloor.</p>
+    <p>EUN Records is run by <strong>Figu Ds</strong>, a Berlin-based DJ, producer and promoter. We are human-led and technology-driven: we use software and AI to push the creative process forward with artists, never in place of them.</p>
 
-  <p>We started in Berlin's club culture and still measure everything against it: the room, the system, the people who stay until the lights come on. Over more than a decade the label has grown into an international network of producers, DJs, promoters and collectives, held together by the same sound and the same values.</p>
+    <h3>How we work</h3>
+    <ul>
+      <li><strong>Culture first.</strong> The music, the artists and the dancefloor come before metrics.</li>
+      <li><strong>New voices.</strong> We look for young talent wherever it comes from, and credit everyone who shapes a record.</li>
+      <li><strong>Sustainable over viral.</strong> Series, long-term artist relationships and real collaborations.</li>
+      <li><strong>No fakery.</strong> No bought plays, no bots, no fake hype.</li>
+    </ul>
+  </section>
 
-  <h2>What we do</h2>
-  <h3>Releases</h3>
-  <p>Techno made for clubs and for long listening: driving, hypnotic, raw when it needs to be. We release what we would play ourselves, and we stand behind every record for the long run, not for a single cycle.</p>
-  <h3>Artists</h3>
-  <p>We look for new voices wherever they come from, and we work with them over time: feedback on the music, a clear release plan, and a home they can grow in. Every person who shapes a record is credited.</p>
-  <h3>Club culture</h3>
-  <p>A label is only as strong as the scene around it. We work with venues, promoters and crews to keep that scene sustainable: fair collaborations, real communities, and respect for the privacy and presence the dancefloor depends on.</p>
+  <section id="releases">
+    <h2>Releases</h2>
+    <p>More than forty releases since 2010, from single-artist EPs to label compilations. The full catalogue is on <a href="https://eunrecords.bandcamp.com/">Bandcamp</a> and <a href="https://www.discogs.com/label/529986-eun-records">Discogs</a>.</p>
 
-  <h2>How we work</h2>
-  <ul>
-    <li><strong>Human-led, technology-driven.</strong> We use software and AI to push the creative process forward with artists, never in place of them. When AI plays a part that matters to listeners, we say so.</li>
-    <li><strong>Culture first.</strong> The music, the artists and the dancefloor come before metrics. If something would cheapen them, we don't do it.</li>
-    <li><strong>Sustainable over viral.</strong> We build things that last: recurring series, artist-led work, real collaborations.</li>
-    <li><strong>No fakery.</strong> No bought plays, no bots, no fake hype. Growth comes from people who actually listen.</li>
-  </ul>
+    <h3>Compilations and series</h3>
+    <div class="grid">
+      <div class="card"><h3>Ich Bin Ein Techno Partyvist</h3><p>Our mixed compilation series: the main volume mixed by Rick Dyno, Vol. 1 mixed by Eve Schwarz, and an ADE Sampler mixed by Karan Luthra.</p></div>
+      <div class="card"><h3>Wir Sind Electronic Underground II</h3><p>Various artists under the label's own banner.</p></div>
+      <div class="card"><h3>X Year Anniversary</h3><p>Ten years of EUN with Figu Ds, Janno V, Tim Jackman, thøht, Marjolien Zanotelli and Möltison.</p></div>
+      <div class="card"><h3>Italy Resistance</h3><p>Luciano Leone, Lady Maru, Danja Uosh and Emiliano S.</p></div>
+    </div>
 
-  <h2>Projects</h2>
-  <h3><a href="https://klubhub.io">KlubHub</a></h3>
-  <p>KlubHub is a project of EUN Records: open tools for the independent music scene, built around ownership, not lock-in. It grew out of what we saw artists struggle with every week: the admin around the music.</p>
-  <ul>
-    <li><strong>KlubHub DJ</strong> (available): one workspace for the business side of a DJ career, covering bookings, riders, press kits, social scheduling, tracklist artwork, invoices with EU e-invoicing, expenses and Resident Advisor import.</li>
-    <li><strong>KlubHub Promoter</strong> (preview): tools for event promoters.</li>
-    <li><strong>KlubHub Label</strong> (coming soon): tools for releasing music.</li>
-  </ul>
-  <p>The self-hosted edition is free and open source. <a href="https://klubhub.io">klubhub.io</a></p>
+    <h3>Selected releases</h3>
+    <div class="table-wrap">
+    <table>
+      <thead><tr><th scope="col">Artist</th><th scope="col">Releases</th></tr></thead>
+      <tbody>
+        <tr><td>Tim Jackman</td><td>Anti-Life, Control, Noise Resistance, Tension, Star Pulse, Utopia, Condition, Dynamo</td></tr>
+        <tr><td>Figu Ds</td><td>Sechs, Pisco Disco, Psyche, Delight Dancing, Mythology, Quokka, Concon</td></tr>
+        <tr><td>Lady Maru</td><td>Deep End, Durch Die Luft, Twisted Earth (with UNA)</td></tr>
+        <tr><td>Janno V</td><td>Rachman, Party On, 3rd Culture (with Robert Ravelli)</td></tr>
+        <tr><td>Niala'Kil</td><td>Roomstation, ARA, Sud Dream</td></tr>
+        <tr><td>Möltison</td><td>Yokio, Whitelies</td></tr>
+        <tr><td>Sonador</td><td>Eleven, Circuit</td></tr>
+        <tr><td>Ezara</td><td>ΦΩΝΕΣ</td></tr>
+        <tr><td>thøht</td><td>0n3</td></tr>
+        <tr><td>Obiter ft. Neeco</td><td>Dispension</td></tr>
+        <tr><td>Cuzmos</td><td>Space Kids</td></tr>
+        <tr><td>Till Noon</td><td>Bad Hair Day</td></tr>
+        <tr><td>Tobias Hall</td><td>Innocent</td></tr>
+        <tr><td>Izzi Bizzi</td><td>Crisis</td></tr>
+        <tr><td>Fernandinho</td><td>Pulse</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </section>
 
-  <h2>Contact</h2>
-  <p>Demos, bookings, collaborations and press: we are always listening for new music. Find us on <a href="https://github.com/EUN-Records">GitHub</a>, and more channels are coming soon.</p>
+  <section id="artists">
+    <h2>Artists</h2>
+    <p>Producers who have released on EUN Records:</p>
+    <ul class="names">
+      <li>Figu Ds</li><li>Tim Jackman</li><li>Lady Maru</li><li>Janno V</li><li>Möltison</li><li>Sonador</li><li>Niala'Kil</li><li>thøht</li><li>Ezara</li><li>Cuzmos</li><li>Obiter</li><li>Tobias Hall</li><li>Izzi Bizzi</li><li>Fernandinho</li><li>Till Noon</li><li>Millhouse</li><li>Ryan Dallas</li><li>Bjørnson</li><li>Drummer in Cosmos</li><li>Kellerbeats</li><li>H.</li>
+    </ul>
+    <p>Guests at our nights and on the podcast:</p>
+    <ul class="names">
+      <li>Tensal</li><li>DATAHUNTER</li><li>Weg</li><li>V-Time</li><li>Nenahalena</li><li>Camerøn</li><li>Dora Pan</li><li>Sofi Lucius</li><li>Millhouse</li>
+    </ul>
+  </section>
 
-  <footer>© EUN Records, Berlin. Wir sind Electronic Underground.</footer>
+  <section id="events">
+    <h2>Events</h2>
+    <p>The label lives on the dancefloor. We run our own concepts across Berlin:</p>
+    <div class="grid">
+      <div class="card"><h3>E</h3><p><em>Embrace · Enhance · Ecstasy.</em> Raw techno parties.</p></div>
+      <div class="card"><h3>E-Session</h3><p>A series in intimate locations, closer to the booth.</p></div>
+      <div class="card"><h3>DACH</h3><p>More eclectic electronic music on Berlin rooftops.</p></div>
+      <div class="card"><h3>Electronic Underground</h3><p>Free open airs hosted by EUN Records.</p></div>
+    </div>
+
+    <h3>Past nights</h3>
+    <div class="table-wrap">
+    <table>
+      <thead><tr><th scope="col">Date</th><th scope="col">Event</th><th scope="col">Venue</th></tr></thead>
+      <tbody>
+        <tr><td>31 Mar 2023</td><td>E-Session with Nenahalena, Camerøn and Figu Ds</td><td>Old CCCP, Berlin</td></tr>
+        <tr><td>12 Mar 2023</td><td>E · Embrace - Enhance - Ecstasy</td><td>OXI, Berlin</td></tr>
+        <tr><td>24 Feb 2023</td><td>E-Session with Weg and V-Time</td><td>Old CCCP, Berlin</td></tr>
+        <tr><td>13 Aug 2016</td><td>Electronic Underground, free open air</td><td>Tempelhofer Feld, Berlin</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="muted">Upcoming dates and tickets: <a href="https://shotgun.live/en/venues/eun-records">Shotgun</a> and <a href="https://ra.co/labels/6097">Resident Advisor</a>.</p>
+  </section>
+
+  <section id="podcast">
+    <h2>Podcast</h2>
+    <p>The <strong>EUNR Podcast</strong> is our mix series on Apple Podcasts, with guest DJs from the Berlin scene and the label's circle. Recent guests include Dora Pan (Kater Blau, Golden Gate, Salon zur wilden Renate), Sofi Lucius (PROJECT 33) and Millhouse.</p>
+  </section>
+
+  <section id="demos">
+    <h2>Send us your demo</h2>
+    <p>We are always listening for new techno, from anywhere in the world.</p>
+    <p><a href="https://hd.click/eun.records">Submit a demo</a></p>
+  </section>
+
+  <section id="klubhub">
+    <h2>KlubHub</h2>
+    <p><a href="https://klubhub.io">KlubHub</a> is a project of EUN Records: open tools for the independent music scene, built around ownership, not lock-in. It grew out of what we saw artists struggle with every week: the admin around the music.</p>
+    <ul>
+      <li><strong>KlubHub DJ</strong> (available): bookings, riders, press kits, social scheduling, tracklist artwork, invoices with EU e-invoicing, expenses and Resident Advisor import.</li>
+      <li><strong>KlubHub Promoter</strong> (preview): tools for event promoters.</li>
+      <li><strong>KlubHub Label</strong> (coming soon): tools for releasing music.</li>
+    </ul>
+    <p>The self-hosted edition is free and open source.</p>
+  </section>
+
+  <section id="listen">
+    <h2>Listen and follow</h2>
+    <ul>
+      <li><a href="https://eunrecords.bandcamp.com/">Bandcamp</a>: buy music and subscribe to the label</li>
+      <li><a href="https://ra.co/labels/6097">Resident Advisor</a></li>
+      <li><a href="https://www.discogs.com/label/529986-eun-records">Discogs</a></li>
+      <li><a href="https://shotgun.live/en/venues/eun-records">Shotgun</a>: event tickets</li>
+      <li><a href="https://github.com/EUN-Records">GitHub</a></li>
+    </ul>
+  </section>
+
+  <footer>© EUN Records, Berlin, since 2010. Wir sind Electronic Underground.</footer>
 </main>
 </body>
 </html>

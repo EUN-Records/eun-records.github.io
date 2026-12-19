@@ -1,4 +1,4 @@
-<p align="center"><img src="assets/logo.png" width="280" alt="EUN Records logo"></p>
+<p align="center"><img src="assets/logo.svg" width="280" alt="EUN Records logo"></p>
 
 # EUN Records
 
@@ -36,7 +36,18 @@ The self-hosted edition is free and MIT-licensed. Source: [github.com/lithqube/k
 
 ## This repository
 
-A static site with no build step: `index.html` is the whole page. GitHub Pages publishes the `main` branch.
+A static site with no build step: `index.html` is the whole page, with sections for About, Releases, Artists, Events, Podcast, Demos, KlubHub and Listen. GitHub Pages publishes the `main` branch.
+
+### Logo files
+
+| File | Use |
+| --- | --- |
+| `assets/logo.svg` | Vector logo, white, for dark backgrounds. Scales to any size. |
+| `assets/logo-black.svg` | Vector logo, black, for light backgrounds. |
+| `assets/logo.png` | Original raster, 2551 × 2551 px, on black. |
+| `assets/favicon.png`, `assets/apple-touch-icon.png` | Icon mark only. |
+
+The SVGs were traced from `logo_2021.psd`.
 
 To preview locally:
 

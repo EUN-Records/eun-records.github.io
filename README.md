@@ -31,6 +31,10 @@ We are moving our releases strongly towards platforms built for independent elec
 | Vinyl distribution | [DBH Music](https://dbh-music.com/) |
 | Digital distribution | [dig dis!](https://digdis.de/en/) |
 
+## EUNR Podcast
+
+Hour-long mixes by guest DJs: [Apple Podcasts](https://podcasts.apple.com/de/podcast/eunr-podcast/id963593368) · [Mixcloud](https://www.mixcloud.com/EunRecords/playlists/eunr-podcast/) · [Tracklists on buymusic.club](https://www.buymusic.club/user/eunrecords)
+
 ## Projects
 
 ### KlubHub — [klubhub.io](https://klubhub.io)

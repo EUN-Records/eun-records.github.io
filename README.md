@@ -19,6 +19,18 @@ This repository holds the source of our website, **[eunrecords.com](https://eunr
 - **Club culture.** We work with DJs, promoters, venues and collectives to keep the scene sustainable, not just loud.
 - **Technology.** We build our own tools and use AI as an instrument in human hands, not as a replacement for them.
 
+## Platforms and partners
+
+We are moving our releases strongly towards platforms built for independent electronic music, and we work with specialist partners from the first demo to the finished record.
+
+| Area | Partner |
+| --- | --- |
+| Release platforms | [Bandcamp](https://eunrecords.bandcamp.com/), [Subvert](https://subvert.fm/), [Acid Nation](https://www.acidnation.com/) |
+| Scouting and A&R | [SEEDJ](https://www.seedj.com) |
+| Vinyl pressing | [Deepgrooves](https://deepgrooves.eu/) |
+| Vinyl distribution | [DBH Music](https://dbh-music.com/) |
+| Digital distribution | [dig dis!](https://digdis.de/en/) |
+
 ## Projects
 
 ### KlubHub — [klubhub.io](https://klubhub.io)

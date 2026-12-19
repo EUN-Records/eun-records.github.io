@@ -20,7 +20,25 @@
   nav a { font-size: .75rem; text-transform: uppercase; letter-spacing: .15em; text-decoration: none; color: var(--dim); }
   nav a:hover { color: #fff; }
   main { max-width: 46rem; margin: 0 auto; padding: 3.5rem 1.5rem 3rem; }
-  section { scroll-margin-top: 4rem; }
+  section { scroll-margin-top: 4.5rem; }
+  .cta { display: flex; flex-wrap: wrap; gap: .75rem; margin: 2rem 0 0; }
+  .btn { display: inline-block; padding: .85rem 1.4rem; background: #fff; color: #000; border: 1px solid #fff; text-decoration: none; font-weight: 600; font-size: .85rem; text-transform: uppercase; letter-spacing: .12em; }
+  .btn:hover { background: #ccc; border-color: #ccc; }
+  .btn-ghost { background: transparent; color: #fff; }
+  .btn-ghost:hover { background: #fff; color: #000; border-color: #fff; }
+  .releases { display: grid; grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr)); gap: 1.25rem; margin: 1rem 0 2rem; }
+  .release { display: block; text-decoration: none; color: #e8e8e8; }
+  .release img { display: block; width: 100%; height: auto; aspect-ratio: 1; background: #111; }
+  .release strong { display: block; margin-top: .5rem; line-height: 1.3; }
+  .release span { font-size: .85rem; color: var(--dim); }
+  .release:hover strong { text-decoration: underline; }
+  td a { text-decoration: none; border-bottom: 1px solid #555; }
+  td a:hover { border-color: #fff; }
+  @media (max-width: 640px) {
+    nav ul { flex-wrap: nowrap; overflow-x: auto; gap: 1.25rem; padding: 0 1.5rem; scrollbar-width: none; }
+    nav ul::-webkit-scrollbar { display: none; }
+    nav a { display: block; padding: .95rem 0; white-space: nowrap; }
+  }
   .logo { display: block; width: min(300px, 70vw); height: auto; margin: 0 0 1.5rem; }
   h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
   .tag { text-transform: uppercase; letter-spacing: .2em; font-size: .8rem; color: var(--dim); margin: 0 0 3rem; }
@@ -32,7 +50,7 @@
   strong { color: #fff; }
   a { color: #fff; text-underline-offset: 3px; }
   a:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
-  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); gap: 1rem; margin: 1rem 0; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr)); gap: 1rem; margin: 1rem 0; }
   .card { border: 1px solid var(--line); padding: 1rem 1.1rem; }
   .card h3 { margin-top: 0; }
   .card p { margin: .25rem 0 0; font-size: .95rem; }
@@ -51,6 +69,7 @@
   <ul>
     <li><a href="#about">About</a></li>
     <li><a href="#releases">Releases</a></li>
+    <li><a href="#platforms">Platforms</a></li>
     <li><a href="#artists">Artists</a></li>
     <li><a href="#events">Events</a></li>
     <li><a href="#podcast">Podcast</a></li>
@@ -66,6 +85,10 @@
 
   <section id="about">
     <p class="lead">EUN Records is an independent techno label from Berlin. Since 2010 we have been delivering a fresh sound from Berlin to the world, working with young artists from different countries and musical backgrounds.</p>
+    <p class="cta">
+      <a class="btn" href="https://eunrecords.bandcamp.com/">Listen on Bandcamp</a>
+      <a class="btn btn-ghost" href="#demos">Send a demo</a>
+    </p>
     <p>The label is a hub for new electronic music. Over more than forty releases it has brought together producers from Berlin, Italy, Ireland and beyond, alongside parties, open airs and a podcast that keep the label rooted on the dancefloor.</p>
     <p>EUN Records is run by <strong>Figu Ds</strong>, a Berlin-based DJ, producer and promoter. We are human-led and technology-driven: we use software and AI to push the creative process forward with artists, never in place of them.</p>
 
@@ -82,12 +105,20 @@
     <h2>Releases</h2>
     <p>More than forty releases since 2010, from single-artist EPs to label compilations. The full catalogue is on <a href="https://eunrecords.bandcamp.com/">Bandcamp</a> and <a href="https://www.discogs.com/label/529986-eun-records">Discogs</a>.</p>
 
+    <h3>Featured on Bandcamp</h3>
+    <div class="releases">
+      <a class="release" href="https://eunrecords.bandcamp.com/album/purp-roll"><img src="https://f4.bcbits.com/img/a2477170568_16.jpg" alt="" width="700" height="700" loading="lazy"><strong>Purp Roll</strong><span>Ryan Dallas</span></a>
+      <a class="release" href="https://eunrecords.bandcamp.com/album/anti-life"><img src="https://f4.bcbits.com/img/a1948881388_16.jpg" alt="" width="700" height="700" loading="lazy"><strong>Anti-Life</strong><span>Tim Jackman</span></a>
+      <a class="release" href="https://eunrecords.bandcamp.com/album/0n3"><img src="https://f4.bcbits.com/img/a3891727449_16.jpg" alt="" width="700" height="700" loading="lazy"><strong>0n3</strong><span>thøht</span></a>
+      <a class="release" href="https://eunrecords.bandcamp.com/album/x-year-anniversary"><img src="https://f4.bcbits.com/img/a2542134950_16.jpg" alt="" width="700" height="700" loading="lazy"><strong>X Year Anniversary</strong><span>Various artists</span></a>
+    </div>
+
     <h3>Compilations and series</h3>
     <div class="grid">
       <div class="card"><h3>Ich Bin Ein Techno Partyvist</h3><p>Our mixed compilation series: the main volume mixed by Rick Dyno, Vol. 1 mixed by Eve Schwarz, and an ADE Sampler mixed by Karan Luthra.</p></div>
-      <div class="card"><h3>Wir Sind Electronic Underground II</h3><p>Various artists under the label's own banner.</p></div>
-      <div class="card"><h3>X Year Anniversary</h3><p>Ten years of EUN with Figu Ds, Janno V, Tim Jackman, thøht, Marjolien Zanotelli and Möltison.</p></div>
-      <div class="card"><h3>Italy Resistance</h3><p>Luciano Leone, Lady Maru, Danja Uosh and Emiliano S.</p></div>
+      <div class="card"><h3><a href="https://eunrecords.bandcamp.com/album/wir-sind-electronic-underground-ii">Wir Sind Electronic Underground II</a></h3><p>Various artists under the label's own banner.</p></div>
+      <div class="card"><h3><a href="https://eunrecords.bandcamp.com/album/x-year-anniversary">X Year Anniversary</a></h3><p>Ten years of EUN with Figu Ds, Janno V, Tim Jackman, thøht, Marjolien Zanotelli and Möltison.</p></div>
+      <div class="card"><h3><a href="https://eunrecords.bandcamp.com/album/italy-resistance">Italy Resistance</a></h3><p>Luciano Leone, Lady Maru, Danja Uosh and Emiliano S.</p></div>
     </div>
 
     <h3>Selected releases</h3>
@@ -95,23 +126,39 @@
     <table>
       <thead><tr><th scope="col">Artist</th><th scope="col">Releases</th></tr></thead>
       <tbody>
-        <tr><td>Tim Jackman</td><td>Anti-Life, Control, Noise Resistance, Tension, Star Pulse, Utopia, Condition, Dynamo</td></tr>
-        <tr><td>Figu Ds</td><td>Sechs, Pisco Disco, Psyche, Delight Dancing, Mythology, Quokka, Concon</td></tr>
-        <tr><td>Lady Maru</td><td>Deep End, Durch Die Luft, Twisted Earth (with UNA)</td></tr>
-        <tr><td>Janno V</td><td>Rachman, Party On, 3rd Culture (with Robert Ravelli)</td></tr>
-        <tr><td>Niala'Kil</td><td>Roomstation, ARA, Sud Dream</td></tr>
-        <tr><td>Möltison</td><td>Yokio, Whitelies</td></tr>
-        <tr><td>Sonador</td><td>Eleven, Circuit</td></tr>
-        <tr><td>Ezara</td><td>ΦΩΝΕΣ</td></tr>
-        <tr><td>thøht</td><td>0n3</td></tr>
-        <tr><td>Obiter ft. Neeco</td><td>Dispension</td></tr>
-        <tr><td>Cuzmos</td><td>Space Kids</td></tr>
-        <tr><td>Till Noon</td><td>Bad Hair Day</td></tr>
-        <tr><td>Tobias Hall</td><td>Innocent</td></tr>
-        <tr><td>Izzi Bizzi</td><td>Crisis</td></tr>
+        <tr><td>Tim Jackman</td><td><a href="https://eunrecords.bandcamp.com/album/anti-life">Anti-Life</a>, <a href="https://eunrecords.bandcamp.com/album/control-2">Control</a>, <a href="https://eunrecords.bandcamp.com/album/noise-resistance">Noise Resistance</a>, <a href="https://eunrecords.bandcamp.com/album/tension">Tension</a>, <a href="https://eunrecords.bandcamp.com/album/star-pulse">Star Pulse</a>, <a href="https://eunrecords.bandcamp.com/album/utopia">Utopia</a>, <a href="https://eunrecords.bandcamp.com/album/condition">Condition</a>, <a href="https://eunrecords.bandcamp.com/album/dynamo">Dynamo</a></td></tr>
+        <tr><td>Figu Ds</td><td><a href="https://eunrecords.bandcamp.com/track/sechs-original-mix">Sechs</a>, <a href="https://figuds.bandcamp.com/album/pisco-disco">Pisco Disco</a>, <a href="https://figuds.bandcamp.com/album/psyche">Psyche</a>, <a href="https://figuds.bandcamp.com/album/delight-dancing">Delight Dancing</a>, <a href="https://figuds.bandcamp.com/album/mythology">Mythology</a>, <a href="https://figuds.bandcamp.com/album/quokka">Quokka</a>, Concon</td></tr>
+        <tr><td>Lady Maru</td><td><a href="https://eunrecords.bandcamp.com/album/deep-end">Deep End</a>, <a href="https://eunrecords.bandcamp.com/album/durch-die-luft">Durch Die Luft</a>, <a href="https://eunrecords.bandcamp.com/album/twisted-earth">Twisted Earth</a> (with UNA)</td></tr>
+        <tr><td>Janno V</td><td><a href="https://eunrecords.bandcamp.com/album/rachman">Rachman</a>, <a href="https://eunrecords.bandcamp.com/album/party-on">Party On</a>, <a href="https://eunrecords.bandcamp.com/album/3rd-culture">3rd Culture</a> (with Robert Ravelli)</td></tr>
+        <tr><td>Niala'Kil</td><td><a href="https://eunrecords.bandcamp.com/album/roomstation">Roomstation</a>, <a href="https://eunrecords.bandcamp.com/album/ara">ARA</a>, Sud Dream</td></tr>
+        <tr><td>Möltison</td><td><a href="https://eunrecords.bandcamp.com/album/yokio">Yokio</a>, <a href="https://eunrecords.bandcamp.com/album/whitelies">Whitelies</a></td></tr>
+        <tr><td>Sonador</td><td><a href="https://eunrecords.bandcamp.com/album/eleven">Eleven</a>, <a href="https://eunrecords.bandcamp.com/album/circuit">Circuit</a></td></tr>
+        <tr><td>Ryan Dallas</td><td><a href="https://eunrecords.bandcamp.com/album/purp-roll">Purp Roll</a></td></tr>
+        <tr><td>Bjørnson</td><td><a href="https://eunrecords.bandcamp.com/album/continuous">Continuous</a></td></tr>
+        <tr><td>Ezara</td><td><a href="https://eunrecords.bandcamp.com/album/-">ΦΩΝΕΣ</a></td></tr>
+        <tr><td>thøht</td><td><a href="https://eunrecords.bandcamp.com/album/0n3">0n3</a></td></tr>
+        <tr><td>Obiter ft. Neeco</td><td><a href="https://eunrecords.bandcamp.com/album/dispension">Dispension</a></td></tr>
+        <tr><td>Cuzmos</td><td><a href="https://eunrecords.bandcamp.com/album/space-kids">Space Kids</a></td></tr>
+        <tr><td>Drummer in Cosmos</td><td><a href="https://eunrecords.bandcamp.com/album/nans">Nan's</a></td></tr>
+        <tr><td>Kellerbeats</td><td><a href="https://eunrecords.bandcamp.com/album/share">Share</a></td></tr>
+        <tr><td>Till Noon</td><td><a href="https://eunrecords.bandcamp.com/album/bad-hair-day">Bad Hair Day</a></td></tr>
+        <tr><td>Tobias Hall</td><td><a href="https://eunrecords.bandcamp.com/album/innocent">Innocent</a></td></tr>
+        <tr><td>Izzi Bizzi</td><td><a href="https://eunrecords.bandcamp.com/album/crisis">Crisis</a></td></tr>
+        <tr><td>H.</td><td><a href="https://eunrecords.bandcamp.com/album/lion">Lion</a></td></tr>
         <tr><td>Fernandinho</td><td>Pulse</td></tr>
       </tbody>
     </table>
+    </div>
+  </section>
+
+  <section id="platforms">
+    <h2>Platforms &amp; partners</h2>
+    <p>We are moving our releases strongly towards platforms built for independent electronic music, where artists keep more of what they earn, and we work with specialist partners from the first demo to the finished record.</p>
+    <div class="grid">
+      <div class="card"><h3>Release platforms</h3><p><a href="https://eunrecords.bandcamp.com/">Bandcamp</a>: our home for digital releases, vinyl and label subscriptions.</p><p><a href="https://subvert.fm/">Subvert</a>: a cooperative, member-owned music store with no platform fees.</p><p><a href="https://www.acidnation.com/">Acid Nation</a>: a platform for releasing, streaming and selling electronic music.</p></div>
+      <div class="card"><h3>Scouting &amp; A&amp;R</h3><p><a href="https://www.seedj.com">SEEDJ</a>: demo calls, contests and track submissions that connect new artists with labels.</p></div>
+      <div class="card"><h3>Vinyl</h3><p><a href="https://deepgrooves.eu/">Deepgrooves</a>: vinyl pressing in the Netherlands.</p><p><a href="https://dbh-music.com/">DBH Music</a>: vinyl distribution from Frankfurt.</p></div>
+      <div class="card"><h3>Digital distribution</h3><p><a href="https://digdis.de/en/">dig dis!</a>: independent distribution to download and streaming stores.</p></div>
     </div>
   </section>
 

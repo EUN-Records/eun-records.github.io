@@ -1,0 +1,58 @@
+# EUN Records
+
+**Wir sind Electronic Underground.**
+
+EUN Records is an independent techno label from Berlin, releasing music since 2010. We sign new artists from all over the world and release for an international audience. The label is led by people and driven by technology: we use software and AI to move the creative process forward with artists, never in place of them.
+
+This repository holds the source of our website, **[eunrecords.com](https://eunrecords.com)**, served with GitHub Pages.
+
+---
+
+## What we do
+
+- **Releases.** Underground techno, from Berlin to the rest of the world.
+- **Artists.** We find and develop new talent wherever it comes from, and we credit everyone who shapes a record.
+- **Club culture.** We work with DJs, promoters, venues and collectives to keep the scene sustainable, not just loud.
+- **Technology.** We build our own tools and use AI as an instrument in human hands, not as a replacement for them.
+
+## Projects
+
+### KlubHub — [klubhub.io](https://klubhub.io)
+
+KlubHub is a project of EUN Records: open tools for the independent music scene, built around ownership, not lock-in.
+
+| Product | What it does | Status |
+| --- | --- | --- |
+| **KlubHub DJ** | One workspace for the business side of a DJ career: bookings, riders, press kits, Instagram scheduling, Rekordbox tracklist artwork, invoices with EU e-invoicing (Factur-X, XRechnung), expenses and Resident Advisor import. | Available |
+| **KlubHub Promoter** | Tools for event promoters. | Self-hosted preview |
+| **KlubHub Label** | Tools for releasing music. | Coming soon |
+| **KlubHub Cloud** | Hosted version of KlubHub. | Coming soon |
+
+The self-hosted edition is free and MIT-licensed. Source: [github.com/lithqube/klubhub](https://github.com/lithqube/klubhub).
+
+## This repository
+
+A static site with no build step: `index.html` is the whole page. GitHub Pages publishes the `main` branch.
+
+To preview locally:
+
+```bash
+python3 -m http.server 8000
+```
+
+Then open <http://localhost:8000>.
+
+### Connecting eunrecords.com
+
+1. At the DNS provider, add `A` records for the apex `eunrecords.com` pointing to GitHub Pages: `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`.
+2. Add a `CNAME` record for `www` pointing to `eun-records.github.io`.
+3. In this repo: **Settings → Pages → Custom domain**, enter `eunrecords.com`, save, then tick **Enforce HTTPS** once the certificate is issued. GitHub commits a `CNAME` file for you.
+4. Optional: verify the domain under the organization's **Settings → Pages** so no one else can claim it.
+
+## Contact
+
+Demos, bookings and collaborations: reach us through [eunrecords.com](https://eunrecords.com).
+
+---
+
+© EUN Records, Berlin. Since 2010.

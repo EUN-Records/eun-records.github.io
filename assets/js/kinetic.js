@@ -19,8 +19,12 @@
 	var FOV = 70;
 	var W = window.innerWidth < 700 ? 64 : 128; // grid columns; fewer on phones
 	var H = (W * 3) / 4;
-	var zDepth = 400;
-	var noiseStrength = 160;
+	// Waves get the full kinetic look; the webcam stays close to the real image so faces are recognisable.
+	var MODES = {
+		waves: { zDepth: 400, noise: 160, tilt: 0.3, margin: 1.25, wire: 0.3 },
+		cam: { zDepth: 30, noise: 5, tilt: 0.06, margin: 1.04, wire: 0.05 },
+	};
+	var mode = MODES.waves;
 	var noiseScale = (0.01 * 160) / W; // same look as the original 160-column grid
 	var noiseSpeed = 0.02;
 	var ease = reduceMotion ? 1 : 0.2;
@@ -41,7 +45,7 @@
 	var geometry = new THREE.PlaneGeometry(640, 480, W, H);
 	geometry.dynamic = true;
 
-	var meshMaterial = new THREE.MeshBasicMaterial({ color: 0x777777 }); // darkens the webcam image so text stays readable
+	var meshMaterial = new THREE.MeshBasicMaterial({ color: 0x999999 }); // slightly darkens the webcam image so text stays readable
 	var mesh = new THREE.Mesh(geometry, meshMaterial);
 	mesh.visible = false; // only shown with the webcam texture
 	group.add(mesh);
@@ -101,8 +105,8 @@
 		for (var j = 0; j <= H; j++) {
 			for (var i = 0; i <= W; i++) {
 				var level = useCam ? camLevel(i, j) : waveLevel(i, j, t);
-				var z = zDepth * level - zDepth / 2;
-				z += perlin.noise(i * noiseScale, j * noiseScale, noisePosn) * noiseStrength;
+				var z = mode.zDepth * level - mode.zDepth / 2;
+				z += perlin.noise(i * noiseScale, j * noiseScale, noisePosn) * mode.noise;
 				z = -z; // inverted, as in the original
 				var v = verts[j * (W + 1) + i];
 				v.z += (z - v.z) * ease;
@@ -120,12 +124,23 @@
 		// scale the 640x480 plane so it covers the viewport, with margin for the tilt
 		var visH = 2 * camera.position.z * Math.tan((FOV * Math.PI) / 360);
 		var visW = visH * camera.aspect;
-		group.scale.setScalar(Math.max(visW / 640, visH / 480) * 1.25);
+		// webcam: keep the camera's own aspect ratio and mirror it like a selfie
+		var cam = mode === MODES.cam && video && video.videoWidth;
+		var planeH = cam ? (640 * video.videoHeight) / video.videoWidth : 480;
+		var s = Math.max(visW / 640, visH / planeH) * mode.margin;
+		group.scale.set(cam ? -s : s, (s * planeH) / 480, s);
+	}
+
+	function setMode(m) {
+		mode = m;
+		wireMaterial.opacity = m.wire;
+		bg.classList.toggle('cam', m === MODES.cam);
+		resize();
 	}
 
 	function render() {
-		group.rotation.x += (mouseY * 0.3 - group.rotation.x) * 0.05;
-		group.rotation.y += (mouseX * 0.3 - group.rotation.y) * 0.05;
+		group.rotation.x += (mouseY * mode.tilt - group.rotation.x) * 0.05;
+		group.rotation.y += (mouseX * mode.tilt - group.rotation.y) * 0.05;
 		renderer.render(scene, camera);
 	}
 
@@ -165,7 +180,7 @@
 		mesh.visible = false;
 		meshMaterial.map = null;
 		meshMaterial.needsUpdate = true;
-		wireMaterial.opacity = 0.3;
+		setMode(MODES.waves);
 		camBtn.setAttribute('aria-pressed', 'false');
 		camBtn.textContent = camLabel;
 	}
@@ -175,7 +190,7 @@
 		camBtn.disabled = true;
 		camBtn.textContent = 'Allow camera…';
 		navigator.mediaDevices
-			.getUserMedia({ video: true, audio: false })
+			.getUserMedia({ video: { facingMode: 'user' }, audio: false }) // front camera on phones
 			.then(function (s) {
 				stream = s;
 				video = document.createElement('video');
@@ -188,7 +203,7 @@
 				meshMaterial.map = new THREE.VideoTexture(video);
 				meshMaterial.needsUpdate = true;
 				mesh.visible = true;
-				wireMaterial.opacity = 0.1;
+				setMode(MODES.cam);
 				camBtn.disabled = false;
 				camBtn.setAttribute('aria-pressed', 'true');
 				camBtn.textContent = 'Stop webcam';

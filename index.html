@@ -19,7 +19,7 @@
   nav ul { list-style: none; margin: 0 auto; padding: .75rem 1.5rem; max-width: 46rem; display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; }
   nav a { font-size: .75rem; text-transform: uppercase; letter-spacing: .15em; text-decoration: none; color: var(--dim); }
   nav a:hover { color: #fff; }
-  main { max-width: 46rem; margin: 0 auto; padding: 3.5rem 1.5rem 3rem; }
+  main { max-width: 46rem; margin: 0 auto; padding: 3.5rem 1.5rem 6rem; } /* bottom space so the webcam button never covers the footer */
   section { scroll-margin-top: 4.5rem; }
   .cta { display: flex; flex-wrap: wrap; gap: .75rem; margin: 2rem 0 0; }
   .btn { display: inline-block; padding: .85rem 1.4rem; background: #fff; color: #000; border: 1px solid #fff; text-decoration: none; font-weight: 600; font-size: .85rem; text-transform: uppercase; letter-spacing: .12em; }
@@ -67,12 +67,17 @@
   #bg canvas { display: block; }
   #bg.cam { opacity: .55; filter: contrast(1.1); }
   .card { background: rgba(0,0,0,.7); }
-  nav { display: flex; align-items: center; }
-  nav ul { flex: 1; min-width: 0; }
-  .cam-toggle { flex: none; margin: 0 1rem 0 .5rem; min-height: 44px; padding: .4rem .8rem; background: #000; color: #fff; border: 1px solid #555; font: inherit; font-size: .75rem; font-weight: 600; text-transform: uppercase; letter-spacing: .12em; cursor: pointer; }
+  .cam-toggle { position: fixed; right: 1.25rem; bottom: calc(1.25rem + env(safe-area-inset-bottom)); z-index: 2; display: grid; place-items: center; width: 52px; height: 52px; padding: 0; border-radius: 50%; background: #000; color: #fff; border: 1px solid #555; box-shadow: 0 4px 16px rgba(0,0,0,.6); cursor: pointer; }
+  .cam-toggle[hidden] { display: none; }
+  .cam-toggle svg { width: 22px; height: 22px; }
   .cam-toggle:hover, .cam-toggle[aria-pressed="true"] { border-color: #fff; }
   .cam-toggle:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
   .cam-toggle[disabled] { cursor: wait; color: var(--dim); }
+  .cam-toggle .icon-off, .cam-toggle[aria-pressed="true"] .icon-on { display: none; }
+  .cam-toggle[aria-pressed="true"] .icon-off { display: block; }
+  @media (max-width: 640px) {
+    .cam-toggle { width: 48px; height: 48px; right: 1rem; bottom: calc(1rem + env(safe-area-inset-bottom)); }
+  }
 </style>
 </head>
 <body>
@@ -89,7 +94,6 @@
     <li><a href="#klubhub">KlubHub</a></li>
     <li><a href="#listen">Listen</a></li>
   </ul>
-  <button class="cam-toggle" id="cam-toggle" type="button" aria-pressed="false" hidden title="Uses your camera as the background. The video stays in your browser and is never uploaded.">Webcam</button>
 </nav>
 <main>
   <h1><img src="assets/mark.svg" width="2267" height="1790" alt="">EUN Records</h1>
@@ -280,6 +284,10 @@
 
   <footer>© EUN Records, Berlin, since 2010. Wir sind Electronic Underground.</footer>
 </main>
+<button class="cam-toggle" id="cam-toggle" type="button" aria-pressed="false" hidden aria-label="Webcam background" title="Use your camera as the background. The video stays in your browser and is never uploaded.">
+  <svg class="icon-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
+  <svg class="icon-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 16v1a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h2m5.66 0H14a2 2 0 0 1 2 2v3.34l1 1L23 7v10"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
+</button>
 <script src="assets/js/three.min.js" defer></script>
 <script src="assets/js/ImprovedNoise.js" defer></script>
 <script src="assets/js/kinetic.js" defer></script>

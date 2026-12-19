@@ -65,7 +65,8 @@
 	group.add(wire);
 
 	renderer.sortObjects = false;
-	renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+	var phone = window.innerWidth < 700;
+	renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, phone ? 1.5 : 2)); // lighter on phones
 	bg.appendChild(renderer.domElement);
 
 	// Webcam state
@@ -183,7 +184,12 @@
 
 	// Webcam toggle: needs a secure context (https or localhost), otherwise the button stays hidden.
 	if (!camBtn || !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return;
-	var camLabel = camBtn.textContent;
+	var idleLabel = camBtn.getAttribute('aria-label');
+	var idleTitle = camBtn.title;
+	function label(text, title) {
+		camBtn.setAttribute('aria-label', text);
+		camBtn.title = title || text;
+	}
 	camBtn.hidden = false;
 
 	function stopCam() {
@@ -195,15 +201,16 @@
 		meshMaterial.needsUpdate = true;
 		setMode(MODES.waves);
 		camBtn.setAttribute('aria-pressed', 'false');
-		camBtn.textContent = camLabel;
+		label(idleLabel, idleTitle);
 	}
 
 	camBtn.addEventListener('click', function () {
 		if (stream) return stopCam();
 		camBtn.disabled = true;
-		camBtn.textContent = 'Allow camera…';
+		label('Waiting for camera permission');
 		navigator.mediaDevices
-			.getUserMedia({ video: { facingMode: 'user' }, audio: false }) // front camera on phones
+			// front camera on phones; a small stream is all the grid needs and saves battery
+			.getUserMedia({ video: { facingMode: 'user', width: { ideal: 640 }, height: { ideal: 480 } }, audio: false })
 			.then(function (s) {
 				stream = s;
 				video = document.createElement('video');
@@ -219,13 +226,13 @@
 				setMode(MODES.cam);
 				camBtn.disabled = false;
 				camBtn.setAttribute('aria-pressed', 'true');
-				camBtn.textContent = 'Stop webcam';
+				label('Stop webcam background');
 			})
 			.catch(function () {
 				stopCam();
 				camBtn.disabled = false;
-				camBtn.textContent = 'Camera not available';
-				setTimeout(function () { if (!stream) camBtn.textContent = camLabel; }, 3000);
+				label('Camera not available');
+				setTimeout(function () { if (!stream) label(idleLabel, idleTitle); }, 3000);
 			});
 	});
 })();

@@ -56,7 +56,7 @@ A static site with no build step: `index.html` is the whole page, with sections 
 
 ### Background
 
-The moving grid behind the page is **Kinetic Dance**, adapted from the EUN dev lab (`assets/js/kinetic.js`, using the bundled `three.min.js` r99 and `ImprovedNoise.js`). By default the grid is driven by generated waves with a 128 BPM kick pulse. The **Webcam** button in the nav switches the source to the visitor's camera (the front camera on phones), shown mirrored and close to the real image; the video is processed in the browser and never uploaded. The button only appears over HTTPS. With "reduce motion" turned on, the page shows a still frame.
+The moving grid behind the page is **Kinetic Dance**, adapted from the EUN dev lab (`assets/js/kinetic.js`, using the bundled `three.min.js` r99 and `ImprovedNoise.js`). By default the grid is driven by generated waves with a 128 BPM kick pulse. The **Webcam** button in the nav switches the source to the visitor's camera (the front camera on phones), shown mirrored and close to the real image, with a light 128 BPM bass pulse; the video is processed in the browser and never uploaded. The button only appears over HTTPS. With "reduce motion" turned on, the page shows a still frame.
 
 ### Logo files
 

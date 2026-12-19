@@ -21,8 +21,9 @@
 	var H = (W * 3) / 4;
 	// Waves get the full kinetic look; the webcam stays close to the real image so faces are recognisable.
 	var MODES = {
-		waves: { zDepth: 400, noise: 160, tilt: 0.3, margin: 1.25, wire: 0.3 },
-		cam: { zDepth: 30, noise: 5, tilt: 0.06, margin: 1.12, wire: 0.05 },
+		// bass: depth of the kick ripple added on top; pump: how much the image swells on each kick
+		waves: { zDepth: 400, noise: 160, tilt: 0.3, margin: 1.25, wire: 0.3, bass: 0, pump: 0 },
+		cam: { zDepth: 30, noise: 12, tilt: 0.06, margin: 1.12, wire: 0.05, bass: 30, pump: 0.025 },
 	};
 	var mode = MODES.waves;
 	var noiseScale = (0.01 * 160) / W; // same look as the original 160-column grid
@@ -33,6 +34,8 @@
 	var noisePosn = 0;
 	var mouseX = 0;
 	var mouseY = 0;
+	var kick = 0; // 1 on each beat, decaying to 0 before the next
+	var baseScale = new THREE.Vector3(1, 1, 1);
 
 	var scene = new THREE.Scene();
 	var camera = new THREE.PerspectiveCamera(FOV, 1, 1, 5000);
@@ -96,6 +99,8 @@
 
 	function updateDepths(t) {
 		noisePosn += noiseSpeed;
+		var phase = (t % BEAT) / BEAT;
+		kick = Math.exp(-phase * 5);
 		var useCam = video && video.readyState >= 2;
 		if (useCam) {
 			ctx.drawImage(video, 0, 0, W + 1, H + 1);
@@ -107,6 +112,11 @@
 				var level = useCam ? camLevel(i, j) : waveLevel(i, j, t);
 				var z = mode.zDepth * level - mode.zDepth / 2;
 				z += perlin.noise(i * noiseScale, j * noiseScale, noisePosn) * mode.noise;
+				if (mode.bass) {
+					var x = i / W - 0.5;
+					var y = j / H - 0.5;
+					z -= mode.bass * kick * Math.sin(Math.sqrt(x * x + y * y) * 30 - phase * 12);
+				}
 				z = -z; // inverted, as in the original
 				var v = verts[j * (W + 1) + i];
 				v.z += (z - v.z) * ease;
@@ -128,7 +138,8 @@
 		var cam = mode === MODES.cam && video && video.videoWidth;
 		var planeH = cam ? (640 * video.videoHeight) / video.videoWidth : 480;
 		var s = Math.max(visW / 640, visH / planeH) * mode.margin;
-		group.scale.set(cam ? -s : s, (s * planeH) / 480, s);
+		baseScale.set(cam ? -s : s, (s * planeH) / 480, s);
+		group.scale.copy(baseScale);
 	}
 
 	function setMode(m) {
@@ -141,6 +152,8 @@
 	function render() {
 		group.rotation.x += (mouseY * mode.tilt - group.rotation.x) * 0.05;
 		group.rotation.y += (mouseX * mode.tilt - group.rotation.y) * 0.05;
+		var pump = 1 + mode.pump * kick;
+		group.scale.set(baseScale.x * pump, baseScale.y * pump, baseScale.z);
 		renderer.render(scene, camera);
 	}
 

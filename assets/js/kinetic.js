@@ -22,7 +22,7 @@
 	// Waves get the full kinetic look; the webcam stays close to the real image so faces are recognisable.
 	var MODES = {
 		waves: { zDepth: 400, noise: 160, tilt: 0.3, margin: 1.25, wire: 0.3 },
-		cam: { zDepth: 30, noise: 5, tilt: 0.06, margin: 1.04, wire: 0.05 },
+		cam: { zDepth: 30, noise: 5, tilt: 0.06, margin: 1.12, wire: 0.05 },
 	};
 	var mode = MODES.waves;
 	var noiseScale = (0.01 * 160) / W; // same look as the original 160-column grid

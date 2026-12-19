@@ -39,11 +39,11 @@
     nav ul::-webkit-scrollbar { display: none; }
     nav a { display: block; padding: .95rem 0; white-space: nowrap; }
   }
-  .logo { display: block; width: min(300px, 70vw); height: auto; margin: 0 0 1.5rem; }
-  h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
-  .tag { text-transform: uppercase; letter-spacing: .2em; font-size: .8rem; color: var(--dim); margin: 0 0 3rem; }
+  h1 { display: flex; align-items: center; gap: 1.25rem; margin: 0 0 1rem; font-size: clamp(2.25rem, 8vw, 3.75rem); line-height: 1; letter-spacing: -0.03em; color: #fff; }
+  h1 img { width: clamp(72px, 18vw, 120px); height: auto; flex: none; }
+  .tag { text-transform: uppercase; letter-spacing: .2em; font-size: .8rem; color: var(--dim); margin: 0 0 2.5rem; }
   .lead { font-size: 1.25rem; line-height: 1.5; color: #fff; }
-  h2 { font-size: .8rem; text-transform: uppercase; letter-spacing: .2em; color: var(--dim); margin: 4rem 0 1rem; padding-top: 1.5rem; border-top: 1px solid var(--line); }
+  h2 { font-size: clamp(1.5rem, 5vw, 1.9rem); line-height: 1.2; letter-spacing: -0.01em; color: #fff; margin: 4.5rem 0 1rem; padding-top: 2rem; border-top: 1px solid var(--line); }
   h3 { font-size: 1rem; color: #fff; margin: 1.75rem 0 .25rem; }
   ul { padding-left: 1.1rem; }
   li { margin: .35rem 0; }
@@ -54,8 +54,9 @@
   .card { border: 1px solid var(--line); padding: 1rem 1.1rem; }
   .card h3 { margin-top: 0; }
   .card p { margin: .25rem 0 0; font-size: .95rem; }
-  .names { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem; }
-  .names li { margin: 0; border: 1px solid var(--line); padding: .2rem .7rem; font-size: .9rem; }
+  .names { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: .25rem .6rem; }
+  .names li { margin: 0; }
+  .names li:not(:last-child)::after { content: "·"; margin-left: .6rem; color: var(--dim); }
   table { width: 100%; border-collapse: collapse; font-size: .95rem; }
   th, td { text-align: left; padding: .6rem .5rem .6rem 0; border-bottom: 1px solid var(--line); vertical-align: top; }
   th { font-weight: 600; color: var(--dim); font-size: .75rem; text-transform: uppercase; letter-spacing: .1em; }
@@ -79,8 +80,7 @@
   </ul>
 </nav>
 <main>
-  <img class="logo" src="assets/logo.svg" width="2267" height="2056" alt="EUN Records logo">
-  <h1>EUN Records</h1>
+  <h1><img src="assets/mark.svg" width="2267" height="1790" alt="">EUN Records</h1>
   <p class="tag">Wir sind Electronic Underground · Berlin · Since 2010</p>
 
   <section id="about">
@@ -176,7 +176,16 @@
 
   <section id="events">
     <h2>Events</h2>
-    <p>The label lives on the dancefloor. We run our own concepts across Berlin:</p>
+    <p>The label lives on the dancefloor. We run our own concepts across Berlin.</p>
+
+    <h3>Upcoming</h3>
+    <p>New dates and tickets are announced on Shotgun and Resident Advisor.</p>
+    <p class="cta">
+      <a class="btn" href="https://shotgun.live/en/venues/eun-records">Tickets on Shotgun</a>
+      <a class="btn btn-ghost" href="https://ra.co/labels/6097">Follow on RA</a>
+    </p>
+
+    <h3>Our nights</h3>
     <div class="grid">
       <div class="card"><h3>E</h3><p><em>Embrace · Enhance · Ecstasy.</em> Raw techno parties.</p></div>
       <div class="card"><h3>E-Session</h3><p>A series in intimate locations, closer to the booth.</p></div>
@@ -184,7 +193,7 @@
       <div class="card"><h3>Electronic Underground</h3><p>Free open airs hosted by EUN Records.</p></div>
     </div>
 
-    <h3>Past nights</h3>
+    <h3>Archive</h3>
     <div class="table-wrap">
     <table>
       <thead><tr><th scope="col">Date</th><th scope="col">Event</th><th scope="col">Venue</th></tr></thead>
@@ -196,7 +205,6 @@
       </tbody>
     </table>
     </div>
-    <p class="muted">Upcoming dates and tickets: <a href="https://shotgun.live/en/venues/eun-records">Shotgun</a> and <a href="https://ra.co/labels/6097">Resident Advisor</a>.</p>
   </section>
 
   <section id="podcast">
@@ -206,8 +214,9 @@
 
   <section id="demos">
     <h2>Send us your demo</h2>
-    <p>We are always listening for new techno, from anywhere in the world.</p>
-    <p><a href="https://hd.click/eun.records">Submit a demo</a></p>
+    <p>We are always listening for new techno, from anywhere in the world. Working with young artists is what the label was built on.</p>
+    <p>Send your tracks through our demo form. We also scout through demo calls on <a href="https://www.seedj.com">SEEDJ</a>.</p>
+    <p class="cta"><a class="btn" href="https://hd.click/eun.records">Send a demo</a></p>
   </section>
 
   <section id="klubhub">

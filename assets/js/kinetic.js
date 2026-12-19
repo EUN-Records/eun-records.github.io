@@ -1,0 +1,203 @@
+// Kinetic Dance background, adapted from EUN dev_labs/Kinetic_dance.
+// A grid is displaced by generated "audio" waves; the visitor can switch the source to their webcam.
+// Webcam frames are read in the browser only and never leave the device.
+(function () {
+	var bg = document.getElementById('bg');
+	var camBtn = document.getElementById('cam-toggle');
+	if (!bg || !window.THREE) return;
+
+	var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+	var renderer;
+	try {
+		renderer = new THREE.WebGLRenderer({ antialias: true });
+	} catch (e) {
+		return; // no WebGL: the plain black page stays
+	}
+
+	var BPM = 128;
+	var BEAT = 60 / BPM;
+	var FOV = 70;
+	var W = window.innerWidth < 700 ? 64 : 128; // grid columns; fewer on phones
+	var H = (W * 3) / 4;
+	var zDepth = 400;
+	var noiseStrength = 160;
+	var noiseScale = (0.01 * 160) / W; // same look as the original 160-column grid
+	var noiseSpeed = 0.02;
+	var ease = reduceMotion ? 1 : 0.2;
+
+	var perlin = new ImprovedNoise();
+	var noisePosn = 0;
+	var mouseX = 0;
+	var mouseY = 0;
+
+	var scene = new THREE.Scene();
+	var camera = new THREE.PerspectiveCamera(FOV, 1, 1, 5000);
+	camera.position.z = 600;
+	scene.add(camera);
+
+	var group = new THREE.Object3D();
+	scene.add(group);
+
+	var geometry = new THREE.PlaneGeometry(640, 480, W, H);
+	geometry.dynamic = true;
+
+	var meshMaterial = new THREE.MeshBasicMaterial({ color: 0x777777 }); // darkens the webcam image so text stays readable
+	var mesh = new THREE.Mesh(geometry, meshMaterial);
+	mesh.visible = false; // only shown with the webcam texture
+	group.add(mesh);
+
+	var wireMaterial = new THREE.MeshBasicMaterial({
+		color: 0xffffff,
+		wireframe: true,
+		transparent: true,
+		opacity: 0.3,
+		blending: THREE.AdditiveBlending,
+	});
+	var wire = new THREE.Mesh(geometry, wireMaterial);
+	wire.position.z = 5;
+	group.add(wire);
+
+	renderer.sortObjects = false;
+	renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+	bg.appendChild(renderer.domElement);
+
+	// Webcam state
+	var video = null;
+	var stream = null;
+	var pixels = null;
+	var vidCanvas = document.createElement('canvas');
+	vidCanvas.width = W + 1;
+	vidCanvas.height = H + 1;
+	var ctx = vidCanvas.getContext('2d', { willReadFrequently: true });
+
+	// Generated audio: a slow carrier wave plus a kick ripple from the centre on every beat. Returns 0..1.
+	function waveLevel(i, j, t) {
+		var x = i / W - 0.5;
+		var y = j / H - 0.5;
+		var r = Math.sqrt(x * x + y * y);
+		var phase = (t % BEAT) / BEAT;
+		var kick = Math.exp(-phase * 5);
+		return (
+			0.5 +
+			0.18 * Math.sin(x * 14 + t * 1.3) * Math.sin(y * 3 - t * 0.7) +
+			0.22 * kick * Math.sin(r * 40 - phase * 12)
+		);
+	}
+
+	// Webcam brightness at a grid point, weighted for human perception. Returns 0..1.
+	function camLevel(i, j) {
+		var base = (j * (W + 1) + i) * 4;
+		return (0.34 * pixels[base] + 0.5 * pixels[base + 1] + 0.16 * pixels[base + 2]) / 255;
+	}
+
+	function updateDepths(t) {
+		noisePosn += noiseSpeed;
+		var useCam = video && video.readyState >= 2;
+		if (useCam) {
+			ctx.drawImage(video, 0, 0, W + 1, H + 1);
+			pixels = ctx.getImageData(0, 0, W + 1, H + 1).data;
+		}
+		var verts = geometry.vertices;
+		for (var j = 0; j <= H; j++) {
+			for (var i = 0; i <= W; i++) {
+				var level = useCam ? camLevel(i, j) : waveLevel(i, j, t);
+				var z = zDepth * level - zDepth / 2;
+				z += perlin.noise(i * noiseScale, j * noiseScale, noisePosn) * noiseStrength;
+				z = -z; // inverted, as in the original
+				var v = verts[j * (W + 1) + i];
+				v.z += (z - v.z) * ease;
+			}
+		}
+		geometry.verticesNeedUpdate = true;
+	}
+
+	function resize() {
+		var w = window.innerWidth;
+		var h = window.innerHeight;
+		renderer.setSize(w, h);
+		camera.aspect = w / h;
+		camera.updateProjectionMatrix();
+		// scale the 640x480 plane so it covers the viewport, with margin for the tilt
+		var visH = 2 * camera.position.z * Math.tan((FOV * Math.PI) / 360);
+		var visW = visH * camera.aspect;
+		group.scale.setScalar(Math.max(visW / 640, visH / 480) * 1.25);
+	}
+
+	function render() {
+		group.rotation.x += (mouseY * 0.3 - group.rotation.x) * 0.05;
+		group.rotation.y += (mouseX * 0.3 - group.rotation.y) * 0.05;
+		renderer.render(scene, camera);
+	}
+
+	function frame(ms) {
+		updateDepths(ms / 1000);
+		render();
+		requestAnimationFrame(frame);
+	}
+
+	window.addEventListener('resize', function () {
+		resize();
+		if (reduceMotion) render();
+	});
+
+	resize();
+	if (reduceMotion) {
+		updateDepths(0); // one still frame, no animation
+		render();
+		return; // the webcam button stays hidden
+	}
+
+	window.addEventListener('mousemove', function (e) {
+		mouseX = (e.clientX / window.innerWidth) * 2 - 1;
+		mouseY = (e.clientY / window.innerHeight) * 2 - 1;
+	});
+	requestAnimationFrame(frame);
+
+	// Webcam toggle: needs a secure context (https or localhost), otherwise the button stays hidden.
+	if (!camBtn || !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return;
+	var camLabel = camBtn.textContent;
+	camBtn.hidden = false;
+
+	function stopCam() {
+		if (stream) stream.getTracks().forEach(function (track) { track.stop(); });
+		stream = null;
+		video = null;
+		mesh.visible = false;
+		meshMaterial.map = null;
+		meshMaterial.needsUpdate = true;
+		wireMaterial.opacity = 0.3;
+		camBtn.setAttribute('aria-pressed', 'false');
+		camBtn.textContent = camLabel;
+	}
+
+	camBtn.addEventListener('click', function () {
+		if (stream) return stopCam();
+		camBtn.disabled = true;
+		camBtn.textContent = 'Allow camera…';
+		navigator.mediaDevices
+			.getUserMedia({ video: true, audio: false })
+			.then(function (s) {
+				stream = s;
+				video = document.createElement('video');
+				video.muted = true;
+				video.playsInline = true;
+				video.srcObject = s;
+				return video.play();
+			})
+			.then(function () {
+				meshMaterial.map = new THREE.VideoTexture(video);
+				meshMaterial.needsUpdate = true;
+				mesh.visible = true;
+				wireMaterial.opacity = 0.1;
+				camBtn.disabled = false;
+				camBtn.setAttribute('aria-pressed', 'true');
+				camBtn.textContent = 'Stop webcam';
+			})
+			.catch(function () {
+				stopCam();
+				camBtn.disabled = false;
+				camBtn.textContent = 'Camera not available';
+				setTimeout(function () { if (!stream) camBtn.textContent = camLabel; }, 3000);
+			});
+	});
+})();

@@ -54,6 +54,10 @@ The self-hosted edition is free and MIT-licensed. Source: [github.com/lithqube/k
 
 A static site with no build step: `index.html` is the whole page, with sections for About, Releases, Artists, Events, Podcast, Demos, KlubHub and Listen. GitHub Pages publishes the `main` branch.
 
+### Background
+
+The moving grid behind the page is **Kinetic Dance**, adapted from the EUN dev lab (`assets/js/kinetic.js`, using the bundled `three.min.js` r99 and `ImprovedNoise.js`). By default the grid is driven by generated waves with a 128 BPM kick pulse. The **Webcam** button in the nav switches the source to the visitor's camera; the video is processed in the browser and never uploaded. The button only appears over HTTPS. With "reduce motion" turned on, the page shows a still frame.
+
 ### Logo files
 
 | File | Use |

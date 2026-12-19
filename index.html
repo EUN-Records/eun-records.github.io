@@ -63,9 +63,19 @@
   .table-wrap { overflow-x: auto; }
   .muted { color: var(--dim); font-size: .9rem; }
   footer { margin-top: 4rem; padding-top: 1.5rem; border-top: 1px solid var(--line); font-size: .8rem; color: var(--dim); }
+  #bg { position: fixed; inset: 0; z-index: -1; opacity: .45; filter: contrast(2); pointer-events: none; }
+  #bg canvas { display: block; }
+  .card { background: rgba(0,0,0,.7); }
+  nav { display: flex; align-items: center; }
+  nav ul { flex: 1; min-width: 0; }
+  .cam-toggle { flex: none; margin: 0 1rem 0 .5rem; min-height: 44px; padding: .4rem .8rem; background: #000; color: #fff; border: 1px solid #555; font: inherit; font-size: .75rem; font-weight: 600; text-transform: uppercase; letter-spacing: .12em; cursor: pointer; }
+  .cam-toggle:hover, .cam-toggle[aria-pressed="true"] { border-color: #fff; }
+  .cam-toggle:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+  .cam-toggle[disabled] { cursor: wait; color: var(--dim); }
 </style>
 </head>
 <body>
+<div id="bg" aria-hidden="true"></div>
 <nav aria-label="Sections">
   <ul>
     <li><a href="#about">About</a></li>
@@ -78,6 +88,7 @@
     <li><a href="#klubhub">KlubHub</a></li>
     <li><a href="#listen">Listen</a></li>
   </ul>
+  <button class="cam-toggle" id="cam-toggle" type="button" aria-pressed="false" hidden title="Uses your camera as the background. The video stays in your browser and is never uploaded.">Webcam</button>
 </nav>
 <main>
   <h1><img src="assets/mark.svg" width="2267" height="1790" alt="">EUN Records</h1>
@@ -267,5 +278,8 @@
 
   <footer>© EUN Records, Berlin, since 2010. Wir sind Electronic Underground.</footer>
 </main>
+<script src="assets/js/three.min.js" defer></script>
+<script src="assets/js/ImprovedNoise.js" defer></script>
+<script src="assets/js/kinetic.js" defer></script>
 </body>
 </html>

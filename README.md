@@ -1,8 +1,12 @@
+<p align="center"><img src="assets/logo.png" width="280" alt="EUN Records logo"></p>
+
 # EUN Records
 
 **Wir sind Electronic Underground.**
 
 EUN Records is an independent techno label from Berlin, releasing music since 2010. We sign new artists from all over the world and release for an international audience. The label is led by people and driven by technology: we use software and AI to move the creative process forward with artists, never in place of them.
+
+We started in Berlin's club culture and still measure everything against it: the room, the system, the people who stay until the lights come on. Over more than a decade the label has grown into an international network of producers, DJs, promoters and collectives, held together by the same sound and the same values: culture first, sustainable over viral, and no fakery.
 
 This repository holds the source of our website, **[eunrecords.com](https://eunrecords.com)**, served with GitHub Pages.
 

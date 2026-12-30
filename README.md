@@ -43,12 +43,14 @@ KlubHub is a project of EUN Records: open tools for the independent music scene,
 
 | Product | What it does | Status |
 | --- | --- | --- |
-| **KlubHub DJ** | One workspace for the business side of a DJ career: bookings, riders, press kits, Instagram scheduling, Rekordbox tracklist artwork, invoices with EU e-invoicing (Factur-X, XRechnung), expenses and Resident Advisor import. | Available |
-| **KlubHub Promoter** | Tools for event promoters. | Self-hosted preview |
-| **KlubHub Label** | Tools for releasing music. | Coming soon |
-| **KlubHub Cloud** | Hosted version of KlubHub. | Coming soon |
+| **KlubHub DJ** | One workspace for the business side of a DJ career: bookings and booking outreach, riders, press kits, release planning, Instagram scheduling, Rekordbox tracklist artwork, invoices with EU e-invoicing (Factur-X, XRechnung), expenses and Resident Advisor import. | Available ([v1.5.1](https://github.com/EUN-Records/klubhub/releases/tag/v1.5.1)) |
+| **KlubHub Promoter** | Events with lineups and timetables, guest lists, an offline door app and booking offers to artists. | Self-hosted preview |
+| **KlubHub Label** | Tools for releasing music. | Planned |
+| **KlubHub Cloud** | Hosted version of KlubHub. | Planned |
 
-The self-hosted edition is free and MIT-licensed. Source: [github.com/lithqube/klubhub](https://github.com/lithqube/klubhub).
+**Roadmap** (no fixed dates): a tour manager and a live dashboard for DJ; the first full release of Promoter, then finance, paid ticketing and open-air tools; US invoicing and tax forms later.
+
+The self-hosted edition is free and MIT-licensed. [Try the demo](https://klubhub.io/demo/) · Source: [github.com/EUN-Records/klubhub](https://github.com/EUN-Records/klubhub).
 
 ## This repository
 

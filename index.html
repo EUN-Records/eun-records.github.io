@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>EUN Records — Wir sind Electronic Underground</title>
-<meta name="description" content="EUN Records is an independent techno label from Berlin, releasing since 2010. Releases, artists, the E and E-Session nights, the EUNR Podcast and demo submissions.">
-<meta property="og:title" content="EUN Records — Wir sind Electronic Underground">
+<title>EUN Records: independent techno label, Berlin</title>
+<meta name="description" content="EUN Records is an independent techno label from Berlin, releasing since 2010. Releases, artists, the E and E-Session nights, the EUNR Podcast, demo submissions and KlubHub, our open-source software for DJs and promoters.">
+<meta property="og:title" content="EUN Records: independent techno label, Berlin">
 <meta property="og:description" content="Independent Berlin techno since 2010. A fresh sound from Berlin to the world.">
 <meta property="og:image" content="https://eunrecords.com/assets/logo.png">
 <link rel="icon" type="image/png" href="assets/favicon.png">
@@ -26,6 +26,20 @@
   .btn:hover { background: #ccc; border-color: #ccc; }
   .btn-ghost { background: transparent; color: #fff; }
   .btn-ghost:hover { background: #fff; color: #000; border-color: #fff; }
+  .btn:active { background: #999; border-color: #999; color: #000; }
+  /* Overview and feature rows: name on the left, detail on the right, like a lineup */
+  .rows { list-style: none; margin: .75rem 0 1.5rem; padding: 0; border-top: 1px solid #444; }
+  .rows li { margin: 0; }
+  .rows a, .rows div { display: grid; grid-template-columns: 9rem 1fr; gap: 0 1.5rem; align-items: baseline; padding: .7rem 0; border-bottom: 1px solid #444; }
+  .rows a { color: #e8e8e8; text-decoration: none; }
+  .rows a:hover, .rows a:active { border-color: #fff; }
+  .rows a:hover strong, .rows a:active strong { text-decoration: underline; text-underline-offset: 3px; }
+  .rows strong, .rows dt { font-size: 1.15rem; font-weight: 700; line-height: 1.4; color: #fff; }
+  .rows dd { margin: 0; }
+  .status { margin: 0; color: var(--dim); }
+  summary { padding: .7rem 0; border-top: 1px solid #444; border-bottom: 1px solid #444; color: #fff; font-weight: 600; cursor: pointer; }
+  summary:hover, summary:active { border-color: #fff; }
+  summary:focus-visible, button:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
   .releases { display: grid; grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr)); gap: 1.25rem; margin: 1rem 0 2rem; }
   .release { display: block; text-decoration: none; color: #e8e8e8; }
   .release img { display: block; width: 100%; height: auto; aspect-ratio: 1; background: #111; }
@@ -44,7 +58,8 @@
   .tag { text-transform: uppercase; letter-spacing: .2em; font-size: .8rem; color: var(--dim); margin: 0 0 2.5rem; }
   .lead { font-size: 1.25rem; line-height: 1.5; color: #fff; }
   h2 { font-size: clamp(1.5rem, 5vw, 1.9rem); line-height: 1.2; letter-spacing: -0.01em; color: #fff; margin: 4.5rem 0 1rem; padding-top: 2rem; border-top: 1px solid var(--line); }
-  h3 { font-size: 1rem; color: #fff; margin: 1.75rem 0 .25rem; }
+  h2.compact { margin: 2.5rem 0 0; padding: 0; border: 0; font-size: 1.25rem; }
+  h3 { font-size: 1.25rem; line-height: 1.3; color: #fff; margin: 2.5rem 0 .25rem; }
   ul { padding-left: 1.1rem; }
   li { margin: .35rem 0; }
   strong { color: #fff; }
@@ -52,20 +67,27 @@
   a:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
   .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr)); gap: 1rem; margin: 1rem 0; }
   .card { border: 1px solid var(--line); padding: 1rem 1.1rem; }
-  .card h3 { margin-top: 0; }
+  .card h3 { margin-top: 0; font-size: 1rem; }
   .card p { margin: .25rem 0 0; font-size: .95rem; }
   .names { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: .25rem .6rem; }
   .names li { margin: 0; }
   .names li:not(:last-child)::after { content: "·"; margin-left: .6rem; color: var(--dim); }
   table { width: 100%; border-collapse: collapse; font-size: .95rem; }
-  th, td { text-align: left; padding: .6rem .5rem .6rem 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th, td { text-align: left; padding: .6rem 1rem .6rem 0; border-bottom: 1px solid var(--line); vertical-align: top; }
   th { font-weight: 600; color: var(--dim); font-size: .75rem; text-transform: uppercase; letter-spacing: .1em; }
+  tbody th { color: #fff; font-size: inherit; text-transform: none; letter-spacing: 0; }
   .table-wrap { overflow-x: auto; }
   .muted { color: var(--dim); font-size: .9rem; }
   footer { margin-top: 4rem; padding-top: 1.5rem; border-top: 1px solid var(--line); font-size: .8rem; color: var(--dim); }
   #bg { position: fixed; inset: 0; z-index: -1; opacity: .45; filter: contrast(2); pointer-events: none; }
   #bg canvas { display: block; }
   #bg.cam { opacity: .55; filter: contrast(1.1); }
+  /* dims the moving grid behind the text column so every line stays readable */
+  main { background: rgba(0,0,0,.6); }
+  #bg.cam ~ main { background: rgba(0,0,0,.5); }
+  .bg-pause { min-height: 44px; margin-top: 1rem; padding: 0 1rem; background: #000; color: #e8e8e8; border: 1px solid #555; font: inherit; cursor: pointer; }
+  .bg-pause[hidden] { display: none; }
+  .bg-pause:hover, .bg-pause:active { border-color: #fff; color: #fff; }
   .card { background: rgba(0,0,0,.7); }
   .cam-toggle { position: fixed; right: 1.25rem; bottom: calc(1.25rem + env(safe-area-inset-bottom)); z-index: 2; display: grid; place-items: center; width: 52px; height: 52px; padding: 0; border-radius: 50%; background: #000; color: #fff; border: 1px solid #555; box-shadow: 0 4px 16px rgba(0,0,0,.6); cursor: pointer; }
   .cam-toggle[hidden] { display: none; }
@@ -76,6 +98,7 @@
   .cam-toggle .icon-off, .cam-toggle[aria-pressed="true"] .icon-on { display: none; }
   .cam-toggle[aria-pressed="true"] .icon-off { display: block; }
   @media (max-width: 640px) {
+    .rows a, .rows div { grid-template-columns: 1fr; }
     .cam-toggle { width: 48px; height: 48px; right: 1rem; bottom: calc(1rem + env(safe-area-inset-bottom)); }
   }
 </style>
@@ -96,16 +119,26 @@
   </ul>
 </nav>
 <main>
-  <h1><img src="assets/mark.svg" width="2267" height="1790" alt="">EUN Records</h1>
+  <h1><img src="assets/mark.svg" width="2267" height="1790" alt="" fetchpriority="high">EUN Records</h1>
   <p class="tag">Wir sind Electronic Underground · Berlin · Since 2010</p>
 
+  <p class="lead">An independent techno label from Berlin. We release new artists, run our own nights and build open-source tools for the scene.</p>
+  <p class="cta">
+    <a class="btn" href="https://eunrecords.bandcamp.com/">Listen on Bandcamp</a>
+    <a class="btn btn-ghost" href="#demos">Send a demo</a>
+  </p>
+
+  <h2 class="compact">What we do</h2>
+  <ul class="rows">
+    <li><a href="#releases"><strong>Releases</strong><span>More than forty since 2010, digital and on vinyl</span></a></li>
+    <li><a href="#artists"><strong>Artists</strong><span>New producers from Berlin, Italy, Ireland and beyond</span></a></li>
+    <li><a href="#events"><strong>Events</strong><span>Club nights, rooftops and free open airs in Berlin</span></a></li>
+    <li><a href="#podcast"><strong>Podcast</strong><span>Hour-long mixes by guest DJs</span></a></li>
+    <li><a href="#klubhub"><strong>KlubHub</strong><span>Free, open-source software for DJs and promoters</span></a></li>
+  </ul>
+
   <section id="about">
-    <p class="lead">EUN Records is an independent techno label from Berlin. Since 2010 we have been delivering a fresh sound from Berlin to the world, working with young artists from different countries and musical backgrounds.</p>
-    <p class="cta">
-      <a class="btn" href="https://eunrecords.bandcamp.com/">Listen on Bandcamp</a>
-      <a class="btn btn-ghost" href="#demos">Send a demo</a>
-    </p>
-    <p>The label is a hub for new electronic music. Over more than forty releases it has brought together producers from Berlin, Italy, Ireland and beyond, alongside parties, open airs and a podcast that keep the label rooted on the dancefloor.</p>
+    <h2>About the label</h2>
     <p>EUN Records is run by <strong>Figu Ds</strong>, a Berlin-based DJ, producer and promoter. We are human-led and technology-driven: we use software and AI to push the creative process forward with artists, never in place of them.</p>
 
     <h3>How we work</h3>
@@ -137,7 +170,8 @@
       <div class="card"><h3><a href="https://eunrecords.bandcamp.com/album/italy-resistance">Italy Resistance</a></h3><p>Luciano Leone, Lady Maru, Danja Uosh and Emiliano S.</p></div>
     </div>
 
-    <h3>Selected releases</h3>
+    <details>
+    <summary>Selected releases by artist (20 artists)</summary>
     <div class="table-wrap">
     <table>
       <thead><tr><th scope="col">Artist</th><th scope="col">Releases</th></tr></thead>
@@ -165,6 +199,7 @@
       </tbody>
     </table>
     </div>
+    </details>
   </section>
 
   <section id="platforms">
@@ -261,35 +296,48 @@
 
   <section id="klubhub">
     <h2>KlubHub</h2>
-    <p><a href="https://klubhub.io">KlubHub</a> is a project of EUN Records: open tools for the independent music scene, built around ownership, not lock-in. It grew out of what we saw artists struggle with every week: the admin around the music.</p>
-    <ul>
-      <li><strong>KlubHub DJ</strong> (available): bookings and booking outreach, riders, press kits, release planning, Instagram scheduling, tracklist artwork, invoices with EU e-invoicing, expenses and Resident Advisor import.</li>
-      <li><strong>KlubHub Promoter</strong> (self-hosted preview): events with lineups and timetables, guest lists, an offline door app and booking offers to artists.</li>
-      <li><strong>KlubHub Label</strong> (planned): tools for releasing music.</li>
-    </ul>
-    <p>The self-hosted edition is free and open source, under the MIT license. It runs on your own computer or server with Docker.</p>
+    <p class="lead"><a href="https://klubhub.io">KlubHub</a> is our free, open-source software for the admin around the music.</p>
+    <p>We built it because we saw artists struggle with that admin every week. It runs on your own computer or server with Docker, so your data stays with you.</p>
     <p class="cta">
-      <a class="btn" href="https://klubhub.io/demo/">Try the demo</a>
+      <a class="btn" href="https://klubhub.io/demo/">Try the DJ demo</a>
       <a class="btn btn-ghost" href="https://github.com/EUN-Records/klubhub">Source on GitHub</a>
     </p>
-    <h3>New in the latest releases</h3>
-    <p class="muted">Current version: 1.5.1, 30 December 2026. <a href="https://github.com/EUN-Records/klubhub/releases">All releases</a></p>
+
+    <h3>KlubHub DJ</h3>
+    <p class="status">Available now, version 1.5.1</p>
+    <dl class="rows">
+      <div><dt>Get booked</dt><dd>Gig calendar, booking requests to promoters, riders, agreements, Resident Advisor import</dd></div>
+      <div><dt>Get heard</dt><dd>Press kits, Rekordbox tracklist artwork, Instagram scheduling, release planner</dd></div>
+      <div><dt>Get paid</dt><dd>Invoices, EU e-invoices, deposits, expenses and receipts, profit per gig</dd></div>
+    </dl>
+
+    <h3>KlubHub Promoter</h3>
+    <p class="status">Preview, for self-hosting</p>
+    <dl class="rows">
+      <div><dt>Plan</dt><dd>Events with lineups and timetables, venue book, booking offers to artists</dd></div>
+      <div><dt>Run the door</dt><dd>Guest lists and a door app that works offline</dd></div>
+    </dl>
+
+    <h3>New in December 2026</h3>
     <ul>
-      <li><strong>Release planner:</strong> a status, deadlines, platform links and a promo checklist for every release, on one timeline.</li>
-      <li><strong>Calendar links you can replace:</strong> share your full calendar or only when you are busy, and make a new link if an old one gets into the wrong hands.</li>
-      <li><strong>Private photos:</strong> press photos and post images are stored without location and camera details.</li>
-      <li><strong>Fees per currency:</strong> gig fees in different currencies are shown separately.</li>
-      <li><strong>At the door</strong> (Promoter preview): set up a door phone with a QR code, use bigger buttons made for gloves and cold hands, and erase an event's guest data at once in an emergency.</li>
-      <li><strong>Runs on more servers:</strong> e-invoices now work on ARM as well as x86, and installing as root on Linux works.</li>
+      <li><strong>Release planner</strong> with deadlines and a promo checklist</li>
+      <li><strong>Calendar links</strong> you can share as full or busy-only, and replace</li>
+      <li><strong>Press photos</strong> stored without location or camera details</li>
+      <li><strong>Door phones</strong> set up with a QR code (Promoter)</li>
     </ul>
+    <p class="muted"><a href="https://github.com/EUN-Records/klubhub/releases">All release notes</a></p>
+
     <h3>Roadmap</h3>
-    <p class="muted">Planned, without fixed dates. <a href="https://github.com/EUN-Records/klubhub/issues">Follow the work on GitHub</a></p>
-    <ul>
-      <li><strong>DJ, next:</strong> a tour manager that groups gigs with their logistics and one budget, then a dashboard with live data from every part of the app.</li>
-      <li><strong>Promoter, next:</strong> the first full release, with email campaigns, campaign timelines, social media artwork and tracking links.</li>
-      <li><strong>Promoter, later:</strong> finance, paid ticketing, and tools for open airs and small festivals.</li>
-      <li><strong>Further ahead:</strong> KlubHub Label, a hosted KlubHub Cloud, and invoicing and tax forms for the US.</li>
-    </ul>
+    <table>
+      <thead><tr><th scope="col">Product</th><th scope="col">Next</th><th scope="col">Later</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">DJ</th><td>Tour manager, then a live dashboard</td><td>US invoicing and tax forms</td></tr>
+        <tr><th scope="row">Promoter</th><td>First full release, with email campaigns and tracking links</td><td>Finance, paid ticketing, open-air tools</td></tr>
+        <tr><th scope="row">Label</th><td></td><td>Tools for releasing music</td></tr>
+        <tr><th scope="row">Cloud</th><td></td><td>KlubHub hosted for you</td></tr>
+      </tbody>
+    </table>
+    <p class="muted">No fixed dates. <a href="https://github.com/EUN-Records/klubhub/issues">Follow the work on GitHub</a></p>
   </section>
 
   <section id="listen">
@@ -304,7 +352,7 @@
     </ul>
   </section>
 
-  <footer>© EUN Records, Berlin, since 2010. Wir sind Electronic Underground.</footer>
+  <footer>© EUN Records, Berlin, since 2010. Wir sind Electronic Underground.<br><button class="bg-pause" id="bg-pause" type="button" hidden>Pause background</button></footer>
 </main>
 <button class="cam-toggle" id="cam-toggle" type="button" aria-pressed="false" hidden aria-label="Webcam background" title="Use your camera as the background. The video stays in your browser and is never uploaded.">
   <svg class="icon-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>

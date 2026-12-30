@@ -158,15 +158,25 @@
 		renderer.render(scene, camera);
 	}
 
+	var pauseBtn = document.getElementById('bg-pause');
+	var paused = false;
+	var nextFrame = 0;
 	function frame(ms) {
 		updateDepths(ms / 1000);
 		render();
-		requestAnimationFrame(frame);
+		nextFrame = requestAnimationFrame(frame);
+	}
+	function setPaused(p) {
+		if (p === paused) return;
+		paused = p;
+		pauseBtn.textContent = p ? 'Resume background' : 'Pause background';
+		if (p) cancelAnimationFrame(nextFrame);
+		else nextFrame = requestAnimationFrame(frame);
 	}
 
 	window.addEventListener('resize', function () {
 		resize();
-		if (reduceMotion) render();
+		if (reduceMotion || paused) render();
 	});
 
 	resize();
@@ -180,7 +190,11 @@
 		mouseX = (e.clientX / window.innerWidth) * 2 - 1;
 		mouseY = (e.clientY / window.innerHeight) * 2 - 1;
 	});
-	requestAnimationFrame(frame);
+	nextFrame = requestAnimationFrame(frame);
+	if (pauseBtn) {
+		pauseBtn.hidden = false;
+		pauseBtn.addEventListener('click', function () { setPaused(!paused); });
+	}
 
 	// Webcam toggle: needs a secure context (https or localhost), otherwise the button stays hidden.
 	if (!camBtn || !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return;
@@ -205,6 +219,7 @@
 	}
 
 	camBtn.addEventListener('click', function () {
+		setPaused(false); // a paused grid would freeze the picture while the camera is on
 		if (stream) return stopCam();
 		camBtn.disabled = true;
 		label('Waiting for camera permission');
